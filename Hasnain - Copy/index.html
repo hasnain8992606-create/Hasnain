@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portfolio</title>
+<link rel="shortcut icon" href="./Assests/img/Portfolio.png" type="image/x-icon">
+
+<style>
+/* Smooth Scroll Back */
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #0f172a;
+  color: white;
+}
+
+/* Navbar */
+nav {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 50px;
+  background: #111827;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+nav h2 {
+  color: #38bdf8;
+}
+
+nav a {
+  color: white;
+  margin-left: 20px;
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: #38bdf8;
+}
+
+/* Hero */
+.hero {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.hero h1 {
+  font-size: 50px;
+}
+
+.hero span {
+  color: #38bdf8;
+}
+
+.hero p {
+  margin-top: 15px;
+  color: #cbd5e1;
+  margin-bottom: 25px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  border: none;
+  background: #38bdf8;
+  color: black;
+  cursor: pointer;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #0ea5e9;
+}
+
+/* Sections */
+section {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+h2 {
+  margin-bottom: 20px;
+  color: #38bdf8;
+}
+
+/* Skills */
+.skills {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skill {
+  background: #1e293b;
+  padding: 10px 15px;
+  border-radius: 8px;
+}
+
+/* Projects */
+.projects {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.card {
+  background: #1e293b;
+  padding: 20px;
+  width: 250px;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+a {
+  text-decoration: none;
+  color: #fff;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+/* Contact Input Fields UI Fixed */
+input, textarea {
+  width: 50%;
+  padding: 12px;
+  margin: 10px auto;
+  border: 1px solid #334155;
+  border-radius: 5px;
+  background: #1e293b;
+  color: white;
+  display: block;
+}
+
+input:focus, textarea:focus {
+  outline: 2px solid #38bdf8;
+}
+
+#status {
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+/* Saved Messages UI */
+.msg-card {
+  background: #1e293b;
+  padding: 15px;
+  margin: 15px auto;
+  border-radius: 8px;
+  width: 50%;
+  text-align: left;
+  border-left: 4px solid #38bdf8;
+}
+
+.delete-btn {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.delete-btn:hover {
+  background: #dc2626;
+}
+
+footer {
+  background: #111827;
+  text-align: center;
+  padding: 20px;
+  margin-top: 40px;
+}
+</style>
+
+</head>
+
+<body>
+
+<nav>
+  <h2>MyPortfolio</h2>
+  <div>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="home">
+  <h1>Hi, I'm <span>Developer</span></h1>
+  <p>I build modern web applications using HTML, CSS & JavaScript</p>
+  <a href="./cv.pdf.pdf" class="btn" download="hasnain-cv">Download CV</a>
+</div>
+
+<!-- ABOUT (Fixed Text Rotation) -->
+<section id="about">
+  <h2>About Me</h2>
+  <p>I am a passionate web developer learning modern technologies and building creative projects for the web.</p>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div class="skill">HTML</div>
+    <div class="skill">CSS</div>
+    <div class="skill">JavaScript</div>
+    <div class="skill">React</div>
+    <div class="skill">GitHub</div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="projects">
+
+   <a href="./Todo.html">
+     <div class="card">
+      <h3>Todo App</h3>
+      <p>Task management app using JS</p>
+    </div>
+   </a>
+
+    <a href="./calculator.html">
+      <div class="card">
+        <h3>Calculator</h3>
+        <p>Simple calculator using JavaScript</p>
+      </div>
+    </a>
+
+    <a href="./Portfolio.html">
+      <div class="card">
+        <h3>Portfolio</h3>
+        <p>This portfolio website</p>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Contact Me</h2>
+
+  <input id="name" type="text" placeholder="Your Name">
+  <input id="email" type="email" placeholder="Your Email">
+  <textarea id="message" rows="5" placeholder="Message"></textarea>
+
+  <button class="btn" onclick="saveMessage()">Send Message</button>
+
+  <p id="status"></p>
+
+  <hr style="margin:40px auto; width: 50%; border-color: #334155;">
+
+  <h2>Saved Messages</h2>
+  <div id="messages"></div>
+</section>
+
+<footer>
+  © 2026 My Portfolio | All Rights Reserved
+</footer>
+
+</body>
+<script>
+function saveMessage() {
+  let name = document.getElementById("name").value;
+  let email = document.getElementById("email").value;
+  let message = document.getElementById("message").value;
+
+  if (!name || !email || !message) {
+    document.getElementById("status").style.color = "#ef4444";
+    document.getElementById("status").innerText = "Please fill all fields!";
+    return;
+  }
+
+  let messages = JSON.parse(localStorage.getItem("messages")) || [];
+
+  messages.push({
+    name: name,
+    email: email,
+    message: message,
+    time: new Date().toLocaleString()
+  });
+
+  localStorage.setItem("messages", JSON.stringify(messages));
+
+  document.getElementById("status").style.color = "#10b981";
+  document.getElementById("status").innerText = "Message saved locally ✔";
+
+  document.getElementById("name").value = "";
+  document.getElementById("email").value = "";
+  document.getElementById("message").value = "";
+
+  showMessages();
+}
+
+function showMessages() {
+  let messages = JSON.parse(localStorage.getItem("messages")) || [];
+  let html = "";
+
+  messages.forEach((m, index) => {
+    html += `
+      <div class="msg-card">
+        <b>${m.name}</b> (${m.email})<br>
+        <small style="color: #94a3b8;">${m.time}</small>
+        <p style="margin-top: 10px;">${m.message}</p>
+        <button class="delete-btn" onclick="deleteMessage(${index})">Delete</button>
+      </div>
+    `;
+  });
+
+  document.getElementById("messages").innerHTML = html;
+}
+
+function deleteMessage(index) {
+  let messages = JSON.parse(localStorage.getItem("messages")) || [];
+  messages.splice(index, 1);
+  localStorage.setItem("messages", JSON.stringify(messages));
+  showMessages();
+}
+
+// Load messages on page open
+showMessages();
+</script>
+</html>

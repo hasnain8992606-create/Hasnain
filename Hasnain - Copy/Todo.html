@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Neo Todo</title>
+<link rel="shortcut icon" href="./Assests/img/list-icon-1423.png" type="image/x-icon">
+
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, sans-serif;
+  }
+
+  body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at top, #1b1f3a, #0b0f1a);
+  }
+
+  .app {
+    width: 380px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+  }
+
+  h1 {
+    color: #fff;
+    font-size: 20px;
+    text-align: center;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+  }
+
+  .inputBox {
+    display: flex;
+    gap: 10px;
+  }
+
+  input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    background: rgba(255,255,255,0.1);
+    color: white;
+  }
+
+  button.add {
+    padding: 10px 12px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: linear-gradient(45deg, #00f5ff, #7b2ff7);
+    color: white;
+    font-weight: bold;
+    transition: 0.3s;
+  }
+
+  button.add:hover {
+    transform: scale(1.05);
+  }
+
+  ul {
+    list-style: none;
+    margin-top: 15px;
+  }
+
+  li {
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  li:hover {
+    transform: translateX(5px);
+    background: rgba(255,255,255,0.12);
+  }
+
+  li.done {
+    text-decoration: line-through;
+    opacity: 0.5;
+  }
+
+  .del {
+    background: transparent;
+    border: 1px solid #ff4d6d;
+    color: #ff4d6d;
+    padding: 5px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .del:hover {
+    background: #ff4d6d;
+    color: white;
+  }
+
+  .empty {
+    text-align: center;
+    color: rgba(255,255,255,0.5);
+    margin-top: 20px;
+    font-size: 14px;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="app">
+  <h1>⚡ Neo Todo</h1>
+
+  <div class="inputBox">
+    <input id="input" placeholder="Write task...">
+    <button class="add" onclick="addTask()">+</button>
+  </div>
+
+  <ul id="list"></ul>
+  <div class="empty" id="empty">No tasks yet 🚀</div>
+</div>
+
+<script>
+  let tasks = JSON.parse(localStorage.getItem("neo_tasks")) || [];
+
+  function save() {
+    localStorage.setItem("neo_tasks", JSON.stringify(tasks));
+  }
+
+  function render() {
+    const list = document.getElementById("list");
+    const empty = document.getElementById("empty");
+
+    list.innerHTML = "";
+
+    if (tasks.length === 0) {
+      empty.style.display = "block";
+    } else {
+      empty.style.display = "none";
+    }
+
+    tasks.forEach((t, i) => {
+      list.innerHTML += `
+        <li class="${t.done ? 'done' : ''}" onclick="toggle(${i})">
+          <span>${t.text}</span>
+          <button class="del" onclick="event.stopPropagation(); del(${i})">X</button>
+        </li>
+      `;
+    });
+
+    save();
+  }
+
+  function addTask() {
+    const input = document.getElementById("input");
+
+    if (!input.value.trim()) return;
+
+    tasks.push({ text: input.value, done: false });
+    input.value = "";
+    render();
+  }
+
+  function del(i) {
+    tasks.splice(i, 1);
+    render();
+  }
+
+  function toggle(i) {
+    tasks[i].done = !tasks[i].done;
+    render();
+  }
+
+  document.getElementById("input").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") addTask();
+  });
+
+  render();
+</script>
+
+</body>
+</html>
